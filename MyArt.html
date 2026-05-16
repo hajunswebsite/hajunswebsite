@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Art</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #a7dcff;
+      overflow: hidden;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Coloca os botões no centro */
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1f4f7a;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 79, 122, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      background: #ffffff;
+    }
+
+    .gallery {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 88px 24px 24px;
+    }
+
+    .arrow {
+      border: none;
+      background: transparent;
+      color: #1f4f7a;
+      cursor: pointer;
+      font-size: 72px;
+      line-height: 1;
+      padding: 0;
+      width: auto;
+      height: auto;
+      text-shadow: 0 4px 12px rgba(255,255,255,0.75);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      opacity: 0.95;
+      user-select: none;
+    }
+
+    .arrow:hover {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+
+    .frame-wrap {
+      position: relative;
+      width: min(84vw, 920px);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo {
+      position: absolute;
+      width: 56%;
+      height: 56%;
+      object-fit: cover;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 6px;
+      opacity: 1;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .photo.fade-out {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.98);
+    }
+
+    .photo.fade-in {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .frame {
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      object-fit: contain;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    @media (max-width: 800px) {
+      .gallery {
+        gap: 12px;
+        padding: 92px 12px 12px;
+      }
+
+      .arrow {
+        font-size: 52px;
+      }
+
+      .frame-wrap {
+        width: min(92vw, 700px);
+      }
+
+      .photo {
+        width: 58%;
+        height: 58%;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="btn" href="hajun.html">Home</a>
+      <a class="btn" href="MyArt.html">My Art</a>
+      <a class="btn" href="HajunGame.html">Hajun Game</a>
+    </nav>
+  </header>
+
+  <div class="gallery">
+    <button class="arrow" id="prevBtn" aria-label="Imagem anterior">‹</button>
+
+    <div class="frame-wrap">
+      <img id="artImage" class="photo fade-in" src="noFilterBerdly.png" alt="Artwork" />
+      <img class="frame" src="paint.png" alt="" />
+    </div>
+
+    <button class="arrow" id="nextBtn" aria-label="Próxima imagem">›</button>
+  </div>
+
+  <script>
+    const images = [
+      'noFilterBerdly.png',
+      'ohnah.png',
+      'RFrEk.jpg',
+      'sins.jpg',
+      'tylerthecreator.webp',
+      'donkey.webp',
+      'guns.png'
+    ];
+
+    let index = 0;
+    const artImage = document.getElementById('artImage');
+
+    function updateImage() {
+      artImage.classList.remove('fade-in');
+      artImage.classList.add('fade-out');
+
+      setTimeout(() => {
+        artImage.src = images[index];
+        artImage.classList.remove('fade-out');
+        artImage.classList.add('fade-in');
+      }, 180);
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      index = (index - 1 + images.length) % images.length;
+      updateImage();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      index = (index + 1) % images.length;
+      updateImage();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+      if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+    });
+  </script>
+</body>
+</html>

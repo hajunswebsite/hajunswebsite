@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hajun Game</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+      background: #9ed7ff;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Centraliza todos os botões na barra */
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1f4f7a;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 79, 122, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .page {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 86px;
+      position: relative; /* Base necessária para o posicionamento absoluto do GIF */
+    }
+
+    .window {
+      width: min(92vw, 1100px);
+      height: min(78vh, 760px);
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      z-index: 5;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: black;
+    }
+
+    /* ESTILO DO GIF: Posicionado na direita sem empurrar a janela principal */
+    .game-gif {
+      position: absolute;
+      right: 40px; /* Distância da borda direita da tela */
+      top: 50%;
+      transform: translateY(-50%); /* Centraliza verticalmente */
+      max-width: 250px; /* Mantém o GIF pequeno e discreto */
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.15));
+      z-index: 2;
+    }
+
+    /* Esconde o GIF se a janela do navegador ficar muito estreita para não sobrepor o jogo */
+    @media (max-width: 1350px) {
+      .game-gif {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="btn" href="hajun.html">Home</a>
+      <a class="btn" href="MyArt.html">My Art</a>
+      <a class="btn" href="HajunGame.html">Hajun Game</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="window">
+      <iframe src="pong.html" title="Hajun Pong Game"></iframe>
+    </div>
+
+    <img class="game-gif" src="smooch.gif" alt="Smooch" />
+  </main>
+</body>
+</html>
